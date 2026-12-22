@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+exports/
+renders/*.exr
+tools/hf3d/.venv/

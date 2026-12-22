@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-22T07:51:51Z",
+  "license": "CC0 1.0 Universal (Poly Haven)",
+  "summary": {
+    "pbrKits": 7,
+    "pbrMaps": 21,
+    "resolution": 512,
+    "totalDiskKB": 3157.3,
+    "pbrVramMB": 28.0,
+    "hdriPmremVramMB": 4.0,
+    "totalVramMB": 32.0
+  },
+  "kits": {
+    "granite": {
+      "slot": "granite",
+      "polyhaven_id": "granite_tile_02",
+      "name": "Granite Tile 02",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://polyhaven.com/a/granite_tile_02",
+      "resolution": 512,
+      "source_resolution": "1k",
+      "files": {
+        "diff": "/textures/pbr/granite/diff.webp",
+        "nor": "/textures/pbr/granite/nor.webp",
+        "rough": "/textures/pbr/granite/rough.webp"
+      },
+      "channels": {
+        "diff": "sRGB RGB Albedo",
+        "nor": "Linear Tangent-Space OpenGL (+Y) Normal (unit-renormalized)",
+        "rough": "Linear ARM (R=AO, G=Roughness, B=Metalness; compatible with Three.js roughnessMap [.g] & aoMap [.r])"
+      },
+      "bytes": {
+        "diff": 37174,
+        "nor": 84046,
+        "rough": 19436
+      },
+      "vram_mb": 4.0,
+      "usage": "Great Stair granite treads, landings & Moon Plaza flagstones"
+    },
+    "marble": {
+      "slot": "marble",
+      "polyhaven_id": "marble_01",
+      "name": "Marble 01",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://polyhaven.com/a/marble_01",
+      "resolution": 512,
+      "source_resolution": "1k",
+      "files": {
+        "diff": "/textures/pbr/marble/diff.webp",
+        "nor": "/textures/pbr/marble/nor.webp",
+        "rough": "/textures/pbr/marble/rough.webp"
+      },
+      "channels": {
+        "diff": "sRGB RGB Albedo",
+        "nor": "Linear Tangent-Space OpenGL (+Y) Normal (unit-renormalized)",
+        "rough": "Linear ARM (R=AO, G=Roughness, B=Metalness; compatible with Three.js roughnessMap [.g] & aoMap [.r])"
+      },
+      "bytes": {
+        "diff": 29376,
+        "nor": 4962,
+        "rough": 14152
+      },
+      "vram_mb": 4.0,
+      "usage": "Palace Hanbaiyu white marble podium, balustrades & carved reliefs"
+    },
+    "cliff": {
+      "slot": "cliff",
+      "polyhaven_id": "cliff_side",
+      "name": "Cliff Side",
+      "authors": [
+        "James Ray Cock",
+        "Jenelle van Heerden",
+        "Dario Barresi"
+      ],
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://polyhaven.com/a/cliff_side",
+      "resolution": 512,
+      "source_resolution": "1k",
+      "files": {
+        "diff": "/textures/pbr/cliff/diff.webp",
+        "nor": "/textures/pbr/cliff/nor.webp",
+        "rough": "/textures/pbr/cliff/rough.webp"
+      },
+      "channels": {
+        "diff": "sRGB RGB Albedo",
+        "nor": "Linear Tangent-Space OpenGL (+Y) Normal (unit-renormalized)",
+        "rough": "Linear ARM (R=AO, G=Roughness, B=Metalness; compatible with Three.js roughnessMap [.g] & aoMap [.r])"
+      },
+      "bytes": {
+        "diff": 91996,
+        "nor": 139454,
+        "rough": 34112
+      },
+      "vram_mb": 4.0,
+      "usage": "Flanking basalt mountain cliffs, escarpment & stair rock-spine causeway"
+    },
+    "roof": {
+      "slot": "roof",
+      "polyhaven_id": "grey_roof_tiles_02",
+      "name": "Grey Roof Tiles 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://polyhaven.com/a/grey_roof_tiles_02",
+      "resolution": 512,
+      "source_resolution": "1k",
+      "files": {
+        "diff": "/textures/pbr/roof/diff.webp",
+        "nor": "/textures/pbr/roof/nor.webp",
+        "rough": "/textures/pbr/roof/rough.webp"
+      },
+      "channels": {
+        "diff": "sRGB RGB Albedo",
+        "nor": "Linear Tangent-Space OpenGL (+Y) Normal (unit-renormalized)",
+        "rough": "Linear ARM (R=AO, G=Roughness, B=Metalness; compatible with Three.js roughnessMap [.g] & aoMap [.r])"
+      },
+      "bytes": {
+        "diff": 61920,
+        "nor": 76630,
+        "rough": 59066
+      },
+      "vram_mb": 4.0,
+      "usage": "Palace glazed roof tiles & Lower City dark slate roofs"
+    },
+    "wood": {
+      "slot": "wood",
+      "polyhaven_id": "wood_planks_grey",
+      "name": "Wood Planks Grey",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://polyhaven.com/a/wood_planks_grey",
+      "resolution": 512,
+      "source_resolution": "1k",
+      "files": {
+        "diff": "/textures/pbr/wood/diff.webp",
+        "nor": "/textures/pbr/wood/nor.webp",
+        "rough": "/textures/pbr/wood/rough.webp"
+      },
+      "channels": {
+        "diff": "sRGB RGB Albedo",
+        "nor": "Linear Tangent-Space OpenGL (+Y) Normal (unit-renormalized)",
+        "rough": "Linear ARM (R=AO, G=Roughness, B=Metalness; compatible with Three.js roughnessMap [.g] & aoMap [.r])"
+      },
+      "bytes": {
+        "diff": 69842,
+        "nor": 62150,
+        "rough": 41422
+      },
+      "vram_mb": 4.0,
+      "usage": "Ancient weathered timber beams, city shopfronts & canopies"
+    },
+    "cobble": {
+      "slot": "cobble",
+      "polyhaven_id": "cobblestone_floor_001",
+      "name": "Cobblestone Floor 001",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://polyhaven.com/a/cobblestone_floor_001",
+      "resolution": 512,
+      "source_resolution": "1k",
+      "files": {
+        "diff": "/textures/pbr/cobble/diff.webp",
+        "nor": "/textures/pbr/cobble/nor.webp",
+        "rough": "/textures/pbr/cobble/rough.webp"
+      },
+      "channels": {
+        "diff": "sRGB RGB Albedo",
+        "nor": "Linear Tangent-Space OpenGL (+Y) Normal (unit-renormalized)",
+        "rough": "Linear ARM (R=AO, G=Roughness, B=Metalness; compatible with Three.js roughnessMap [.g] & aoMap [.r])"
+      },
+      "bytes": {
+        "diff": 100152,
+        "nor": 119778,
+        "rough": 74964
+      },
+      "vram_mb": 4.0,
+      "usage": "Dark Lower City (晦城) cobblestone avenues, alleys & forecourt"
+    },
+    "moss_rock": {
+      "slot": "moss_rock",
+      "polyhaven_id": "lichen_rock",
+      "name": "Lichen Rock",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://polyhaven.com/a/lichen_rock",
+      "resolution": 512,
+      "source_resolution": "1k",
+      "files": {
+        "diff": "/textures/pbr/moss_rock/diff.webp",
+        "nor": "/textures/pbr/moss_rock/nor.webp",
+        "rough": "/textures/pbr/moss_rock/rough.webp"
+      },
+      "channels": {
+        "diff": "sRGB RGB Albedo",
+        "nor": "Linear Tangent-Space OpenGL (+Y) Normal (unit-renormalized)",
+        "rough": "Linear ARM (R=AO, G=Roughness, B=Metalness; compatible with Three.js roughnessMap [.g] & aoMap [.r])"
+      },
+      "bytes": {
+        "diff": 128994,
+        "nor": 162944,
+        "rough": 75416
+      },
+      "vram_mb": 4.0,
+      "usage": "Petrified statues, weathered stone micro-relief & cliff frost/lichen breakup"
+    }
+  },
+  "hdri": {
+    "slot": "night_sky",
+    "polyhaven_id": "dikhololo_night",
+    "name": "Dikhololo Night",
+    "authors": [
+      "Greg Zaal"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/dikhololo_night",
+    "file": "/textures/pbr/night_sky.hdr",
+    "source_resolution": "1k",
+    "bytes": 1745132,
+    "vram_mb": 4.0,
+    "usage": "Nocturnal starry sky HDRI blended with directional Moon peak for PMREM IBL"
+  }
+}

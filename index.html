@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一样的月光 · 广寒</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23dbeaff'/%3E%3Ccircle cx='42' cy='26' r='22' fill='%2305070f'/%3E%3C/svg%3E" />
+  <style>
+    html, body {
+      margin: 0; height: 100%; background: #05070f; overflow: hidden;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      color: #cfd8ea;
+    }
+    #app { position: fixed; inset: 0; }
+    #ui  { position: fixed; inset: 0; pointer-events: none; }
+    #ui > :not(.gh-hud) { pointer-events: auto; }
+    #boot {
+      position: fixed; left: 16px; bottom: 12px; font-size: 12px; opacity: .55;
+      pointer-events: none; white-space: pre; z-index: 5;
+    }
+    body.shot #ui, body.shot #boot, body.shot #gh-loader { display: none !important; }
+
+    /* ---- Cinematic Moonlight Loading Screen (0ms first-paint) ---- */
+    #gh-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 38%, rgba(44, 68, 122, 0.34) 0%, rgba(11, 18, 36, 0.92) 55%, #04060d 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+      user-select: none;
+    }
+    #gh-loader.done {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .gh-moon-stage {
+      position: relative; width: 148px; height: 148px; margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gh-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1px solid rgba(191, 218, 255, 0.16);
+      animation: gh-spin 18s linear infinite;
+    }
+    .gh-ring::before {
+      content: ""; position: absolute; top: -3px; left: 50%; width: 5px; height: 5px;
+      margin-left: -2.5px; border-radius: 50%; background: #dbeaff;
+      box-shadow: 0 0 12px 3px rgba(190, 224, 255, 0.85);
+    }
+    .gh-ring-inner {
+      position: absolute; inset: 16px; border-radius: 50%;
+      border: 1px dashed rgba(176, 206, 250, 0.22);
+      animation: gh-spin-rev 26s linear infinite;
+    }
+    .gh-moon-disc {
+      position: relative; width: 74px; height: 74px; border-radius: 50%;
+      background: radial-gradient(circle at 36% 32%, #f4f8ff 0%, #c8daf8 48%, #7f9cc9 86%, #4c648e 100%);
+      box-shadow:
+        0 0 26px rgba(195, 222, 255, 0.55),
+        0 0 72px rgba(130, 174, 240, 0.28),
+        inset -10px -8px 18px rgba(18, 30, 56, 0.42);
+      overflow: hidden;
+      animation: gh-breathe 3.6s ease-in-out infinite;
+    }
+    .gh-moon-shadow {
+      position: absolute; inset: -6px; border-radius: 50%;
+      background: #060a16;
+      animation: gh-phase 5.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      filter: blur(2.5px);
+    }
+    .gh-loader-title {
+      font-size: 26px; letter-spacing: 0.42em; padding-left: 0.42em;
+      color: #e6effe; font-weight: 400;
+      text-shadow: 0 0 24px rgba(176, 210, 255, 0.45);
+      margin: 0 0 8px 0;
+    }
+    .gh-loader-lore {
+      font-size: 12px; letter-spacing: 0.34em; padding-left: 0.34em;
+      color: rgba(184, 204, 236, 0.62);
+      margin: 0 0 32px 0;
+    }
+    .gh-prog-wrap {
+      width: min(320px, 74vw); display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .gh-prog-track {
+      width: 100%; height: 2px; background: rgba(180, 205, 245, 0.14);
+      border-radius: 999px; overflow: hidden; position: relative;
+    }
+    .gh-prog-fill {
+      width: 4%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(145, 186, 255, 0.55), #e8f2ff 85%, #ffffff);
+      box-shadow: 0 0 12px rgba(196, 226, 255, 0.85);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gh-prog-meta {
+      width: 100%; display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; letter-spacing: 0.12em; color: rgba(196, 214, 242, 0.72);
+    }
+    #gh-prog-pct {
+      font-variant-numeric: tabular-nums; color: #dbeaff; font-size: 13px;
+    }
+    .gh-loader-tip {
+      position: fixed; bottom: 26px; font-size: 11px; letter-spacing: 0.18em;
+      color: rgba(164, 186, 222, 0.44);
+    }
+    @keyframes gh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes gh-spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes gh-breathe {
+      0%, 100% { transform: scale(1); filter: brightness(0.96); }
+      50% { transform: scale(1.035); filter: brightness(1.08); }
+    }
+    @keyframes gh-phase {
+      0%   { transform: translateX(-86px); opacity: 0.88; }
+      45%  { transform: translateX(-22px); opacity: 0.92; }
+      55%  { transform: translateX(22px);  opacity: 0.92; }
+      100% { transform: translateX(86px);  opacity: 0.88; }
+    }
+  </style>
+  <script>
+    if (location.search.includes('shot')) {
+      document.documentElement.classList.add('shot-init');
+    }
+  </script>
+</head>
+<body>
+  <div id="gh-loader" role="status" aria-live="polite">
+    <div class="gh-moon-stage" aria-hidden="true">
+      <div class="gh-ring"></div>
+      <div class="gh-ring-inner"></div>
+      <div class="gh-moon-disc"><div class="gh-moon-shadow"></div></div>
+    </div>
+    <h1 class="gh-loader-title">广寒 · 月下宫殿</h1>
+    <p class="gh-loader-lore">月照逾息 · 立化寒石</p>
+    <div class="gh-prog-wrap">
+      <div class="gh-prog-track"><div class="gh-prog-fill" id="gh-prog-fill"></div></div>
+      <div class="gh-prog-meta">
+        <span id="gh-prog-label">引星河入墨…</span>
+        <span id="gh-prog-pct">0%</span>
+      </div>
+    </div>
+    <div class="gh-loader-tip">P 朝圣石化 · E 血月降临 · T 电影巡游 · M 音效 · H 藏境</div>
+  </div>
+  <div id="app"></div>
+  <div id="ui"></div>
+  <div id="boot">loading…</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
